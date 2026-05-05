@@ -1,0 +1,421 @@
+/* ─── Design tokens ──────────────────────────────────────────────────────── */
+:root {
+  --bg:             #0a0a0f;
+  --bg-raised:      #12121a;
+  --bg-card:        #16161f;
+  --text-primary:   #e8e0d0;
+  --text-secondary: #9a9080;
+  --text-muted:     #5a5248;
+  --accent:         #c9a84c;
+  --accent2:        #7ba7bc;
+  --accent-dim:     rgba(201, 168, 76, 0.15);
+  --border:         rgba(201, 168, 76, 0.12);
+
+  --sans:  system-ui, -apple-system, sans-serif;
+  --serif: 'Playfair Display', Georgia, serif;
+
+  --body-size: 18px;
+  --body-lead: 1.75;
+  --cap-size:  0.85rem;
+  --ui-sm:     0.9rem;   /* small UI labels, table cells, chart annotations */
+  --ui-xs:     0.82rem;  /* secondary/muted metadata — nothing below this */
+
+  --section-max: 780px;
+  --wide-max:    1100px;
+  --padding-x:   clamp(1.25rem, 5vw, 3rem);
+
+  --reveal-duration: 0.65s;
+  --reveal-easing:   cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ─── Reset ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--sans);
+  font-size: var(--body-size);
+  line-height: var(--body-lead);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* ─── Typography ──────────────────────────────────────────────────────────── */
+.display {
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 8vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.display-sub {
+  font-family: var(--serif);
+  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+h2.section-title {
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-primary);
+  margin-bottom: 0.2em;
+}
+
+h3.sub-title {
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+}
+
+.label {
+  font-size: var(--cap-size);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ─── Section layout ──────────────────────────────────────────────────────── */
+.section {
+  padding: clamp(4rem, 10vh, 7rem) var(--padding-x);
+}
+
+.section-inner {
+  max-width: var(--section-max);
+  margin: 0 auto;
+}
+
+.section-inner.wide {
+  max-width: var(--wide-max);
+}
+
+.section-header {
+  margin-bottom: 3rem;
+}
+
+.section-divider {
+  width: 3rem;
+  height: 2px;
+  background: var(--accent);
+  margin: 1.2rem 0 2rem;
+  opacity: 0.6;
+}
+
+/* Full-bleed: breaks out of centered section-inner */
+.full-bleed {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+/* ─── Scrollytelling layout ───────────────────────────────────────────────── */
+/*
+  .scrolly-container: the outer wrapper for a scrollytelling block.
+  .scrolly-left: sticky column with text steps (left ~38%).
+  .scrolly-right: tall scrollable column with the visual (right ~62%).
+  .scrolly-step: each scroll "beat" in the right column — one per text card.
+  .step-card: the sticky left text panel.
+*/
+
+.scrolly-container {
+  display: grid;
+  grid-template-columns: 38% 62%;
+  align-items: start;
+  max-width: var(--wide-max);
+  margin: 0 auto;
+  gap: 0;
+}
+
+.scrolly-left {
+  position: sticky;
+  top: 20vh;
+  padding: 0 clamp(1rem, 3vw, 2.5rem) 0 0;
+  align-self: start;
+}
+
+.step-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.step-card p {
+  color: var(--text-primary);
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  line-height: 1.75;
+  margin-bottom: 1em;
+}
+
+.step-card p:last-child { margin-bottom: 0; }
+
+.step-card em { color: var(--accent); font-style: italic; }
+.step-card strong { color: var(--text-primary); font-weight: 600; }
+
+.scrolly-right {
+  padding-left: clamp(1rem, 3vw, 2.5rem);
+}
+
+.scrolly-step {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 0;
+}
+
+.scrolly-step:first-child { padding-top: 0; }
+.scrolly-step:last-child { padding-bottom: 8rem; }
+
+/* Mobile: stack vertically */
+@media (max-width: 768px) {
+  .scrolly-container {
+    grid-template-columns: 1fr;
+  }
+  .scrolly-left {
+    position: static;
+    padding: 0 0 2rem;
+  }
+  .scrolly-right {
+    padding-left: 0;
+  }
+  .scrolly-step {
+    min-height: auto;
+    padding: 2rem 0;
+  }
+}
+
+/* ─── Scroll-reveal (for non-scrollytelling sections) ─────────────────────── */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--reveal-duration) var(--reveal-easing),
+    transform var(--reveal-duration) var(--reveal-easing);
+}
+
+.reveal-hidden[data-delay="1"] { transition-delay: 0.1s; }
+.reveal-hidden[data-delay="2"] { transition-delay: 0.2s; }
+.reveal-hidden[data-delay="3"] { transition-delay: 0.3s; }
+.reveal-hidden[data-delay="4"] { transition-delay: 0.4s; }
+.reveal-hidden[data-delay="5"] { transition-delay: 0.5s; }
+
+.reveal-hidden.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Body text ───────────────────────────────────────────────────────────── */
+p.body {
+  color: var(--text-primary);
+  margin-bottom: 1.4em;
+  font-size: clamp(1rem, 1.8vw, 1.1rem);
+  line-height: 1.8;
+}
+p.body:last-child { margin-bottom: 0; }
+p.body em { color: var(--accent2); font-style: italic; }
+p.body strong { color: var(--text-primary); }
+
+/* ─── Pull quote ──────────────────────────────────────────────────────────── */
+blockquote.pull {
+  border-left: 3px solid var(--accent);
+  padding: 0.75rem 0 0.75rem 1.5rem;
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+  font-style: italic;
+  color: var(--text-secondary);
+  margin: 2.5rem 0;
+  line-height: 1.65;
+}
+
+/* ─── Data table ──────────────────────────────────────────────────────────── */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin: 2rem 0;
+}
+.data-table th {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  font-size: var(--ui-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 1px solid var(--border);
+}
+.data-table td {
+  padding: 0.7rem 0.75rem;
+  font-size: var(--ui-sm);
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  line-height: 1.6;
+}
+.data-table tr:last-child td { border-bottom: none; }
+
+/* ─── Stat cards ──────────────────────────────────────────────────────────── */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+}
+
+.stat-card .stat-value {
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.stat-card .stat-label {
+  font-size: var(--ui-sm);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* ─── Figure caption ──────────────────────────────────────────────────────── */
+.fig-caption {
+  font-size: var(--ui-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-top: 0.75rem;
+  padding: 0.85rem 1.5rem 1.1rem;
+  border-top: 1px solid var(--border);
+}
+.fig-caption strong { color: var(--text-primary); font-weight: 600; }
+
+/* ─── Decomposition cards ─────────────────────────────────────────────────── */
+.decomp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.decomp-card {
+  background: var(--bg-card);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.decomp-card .decomp-name {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.decomp-card .decomp-strength {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.decomp-card .decomp-desc {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ─── Team cards ──────────────────────────────────────────────────────────── */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.25rem;
+  margin: 2rem 0;
+}
+
+.team-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.team-card .team-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 0.2rem;
+}
+
+.team-card .team-role {
+  font-size: 0.78rem;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.team-card .team-detail {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ─── Misc ────────────────────────────────────────────────────────────────── */
+::selection { background: var(--accent-dim); }
+
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { color: var(--text-primary); }
+
+/* ─── Keyframes ───────────────────────────────────────────────────────────── */
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(6px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.35; }
+  50%       { opacity: 0.9; }
+}
+
+@keyframes dot-pulse {
+  0%, 80%, 100% { opacity: 0.25; transform: scale(0.8); }
+  40%           { opacity: 1;    transform: scale(1); }
+}
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-raised) 50%, var(--bg-card) 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.6s infinite;
+}
